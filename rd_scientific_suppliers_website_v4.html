@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RD Scientific Suppliers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy: #0d1b3e; --navy-mid: #1a2f5e; --gold: #c8a84b; --gold-lt: #e8d08a; --text: #1c1c1e; --muted: #5e6472; --bg: #f2f1ed; --card-bg: #ffffff; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+  nav { background: var(--navy); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--navy); font-weight: 700; }
+  .logo-text { color: #fff; font-family: 'Playfair Display', serif; font-size: 18px; }
+  .logo-text span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul li a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  nav ul li a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy); padding: 8px 18px; border-radius: 4px; font-size: 13px; font-weight: 500; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold-lt); }
+  .hero { background: var(--navy); padding: 80px 2rem 90px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(200,168,75,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.4); color: var(--gold); padding: 5px 16px; border-radius: 20px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.2; margin-bottom: 1rem; max-width: 650px; margin-inline: auto; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.65); font-size: 16px; max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 12px 28px; border-radius: 4px; font-weight: 500; text-decoration: none; font-size: 15px; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 28px; border-radius: 4px; font-weight: 400; text-decoration: none; font-size: 15px; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,168,75,0.08); }
+  .stats-bar { background: #fff; border-bottom: 1px solid #e8e6e0; display: flex; justify-content: center; flex-wrap: wrap; }
+  .stat { padding: 20px 36px; text-align: center; border-right: 1px solid #e8e6e0; }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; margin-top: 2px; }
+  section { padding: 64px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); margin-bottom: 0.5rem; }
+  .sub { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 560px; margin-bottom: 2.5rem; }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .cat-card { background: var(--card-bg); border: 1px solid #e8e6e0; border-radius: 8px; padding: 1.5rem; cursor: pointer; transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s; }
+  .cat-card:hover { box-shadow: 0 4px 20px rgba(13,27,62,0.08); transform: translateY(-2px); border-color: var(--gold); }
+  .cat-icon { width: 44px; height: 44px; background: rgba(13,27,62,0.06); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 20px; }
+  .cat-card h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .cat-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .prod-card { background: var(--card-bg); border: 1px solid #e8e6e0; border-radius: 8px; overflow: hidden; transition: box-shadow 0.2s, transform 0.15s; }
+  .prod-card:hover { box-shadow: 0 6px 24px rgba(13,27,62,0.1); transform: translateY(-2px); }
+  .prod-img { height: 110px; background: linear-gradient(135deg, #0d1b3e 0%, #1a2f5e 100%); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+  .prod-body { padding: 1rem 1.25rem; }
+  .prod-body h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .prod-body p { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+  .prod-tag { display: inline-block; background: rgba(13,27,62,0.07); color: var(--navy-mid); font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .why-item { display: flex; gap: 14px; }
+  .why-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; margin-top: 2px; }
+  .why-text h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .why-text p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .locations-section { background: #fff; }
+  .locations-inner { max-width: 1100px; margin: 0 auto; padding: 64px 2rem; }
+  .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+  .loc-card { border: 1px solid #e8e6e0; border-radius: 10px; overflow: hidden; transition: box-shadow 0.2s, transform 0.15s; }
+  .loc-card:hover { box-shadow: 0 6px 24px rgba(13,27,62,0.1); transform: translateY(-2px); }
+  .loc-header { background: var(--navy); padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 12px; }
+  .loc-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 15px; color: var(--navy); font-weight: 700; flex-shrink: 0; }
+  .loc-title { color: #fff; font-size: 16px; font-weight: 500; }
+  .loc-subtitle { color: rgba(255,255,255,0.55); font-size: 12px; margin-top: 2px; }
+  .loc-body { background: #fff; padding: 1.25rem 1.5rem; }
+  .loc-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+  .loc-row:last-child { margin-bottom: 0; }
+  .loc-ico { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+  .loc-row a { color: var(--navy-mid); text-decoration: none; }
+  .loc-row a:hover { text-decoration: underline; color: var(--gold); }
+  .loc-badge { display: inline-block; background: rgba(13,27,62,0.07); color: var(--navy); font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; margin-top: 6px; }
+  .contact-wrap { background: var(--navy); border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .contact-info { padding: 3rem; }
+  .contact-info h2 { color: #fff; margin-bottom: 0.5rem; }
+  .contact-info .sub { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+  .contact-item { display: flex; gap: 12px; margin-bottom: 1.25rem; align-items: flex-start; }
+  .contact-ico { width: 36px; height: 36px; background: rgba(200,168,75,0.15); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .contact-name { color: #fff; font-size: 14px; font-weight: 500; }
+  .contact-link { color: var(--gold-lt); font-size: 13px; text-decoration: none; display: block; margin-top: 2px; }
+  .contact-link:hover { text-decoration: underline; }
+  .contact-form { background: #f8f7f4; padding: 3rem; }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 1.25rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: #fff; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+  .form-group textarea { height: 80px; resize: vertical; }
+  .submit-btn { width: 100%; background: var(--navy); color: #fff; padding: 12px; border: none; border-radius: 4px; font-size: 15px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+  .submit-btn:hover { background: var(--navy-mid); }
+  .whatsapp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25d366; color: #fff; padding: 11px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 500; margin-top: 10px; transition: background 0.2s; }
+  .whatsapp-btn:hover { background: #1fba58; }
+  footer { background: #0a1530; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 13px; line-height: 2; }
+  footer span { color: var(--gold); }
+  footer a { color: var(--gold); text-decoration: none; }
+  @media (max-width: 640px) { nav ul { display: none; } .stat { padding: 16px 18px; } .contact-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">RD</div>
+    <div class="logo-text">RD <span>Scientific</span></div>
+  </div>
+  <ul>
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">2 Locations · Tamil Nadu</div>
+  <h1>Your Trusted Partner for <em>Scientific &amp; Laboratory</em> Supplies</h1>
+  <p>Providing high-quality chemicals, glassware, instruments, and lab equipment to schools, colleges, hospitals, and research institutions across Tamil Nadu.</p>
+  <div class="hero-btns">
+    <a href="#categories" class="btn-primary">Browse Products</a>
+    <a href="#contact" class="btn-outline">Request a Quote</a>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products in Stock</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years of Experience</div></div>
+  <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Satisfied Institutions</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Branch Locations</div></div>
+</div>
+
+<section id="categories">
+  <div class="section-label">What We Supply</div>
+  <h2>Product Categories</h2>
+  <p class="sub">Everything your lab needs, sourced from trusted manufacturers and delivered promptly.</p>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">🧪</div><h3>Chemicals &amp; Reagents</h3><p>AR, LR, and commercial grade chemicals for all laboratory applications.</p></div>
+    <div class="cat-card"><div class="cat-icon">🔬</div><h3>Glassware</h3><p>Beakers, flasks, pipettes, burettes, test tubes and more from top brands.</p></div>
+    <div class="cat-card"><div class="cat-icon">⚗️</div><h3>Lab Instruments</h3><p>Microscopes, pH meters, spectrophotometers, centrifuges, and balances.</p></div>
+    <div class="cat-card"><div class="cat-icon">🧬</div><h3>Biology Supplies</h3><p>Dissection kits, stains, culture media, and microbiology essentials.</p></div>
+    <div class="cat-card"><div class="cat-icon">🛡️</div><h3>Safety Equipment</h3><p>Lab coats, gloves, goggles, first aid kits, and fume hood accessories.</p></div>
+    <div class="cat-card"><div class="cat-icon">📦</div><h3>Plasticware &amp; Consumables</h3><p>Petri dishes, syringes, filter papers, and general lab consumables.</p></div>
+  </div>
+</section>
+
+<div style="background:#fff; padding:4px 0;">
+<section id="products" style="padding-top:64px; padding-bottom:64px;">
+  <div class="section-label">Popular Items</div>
+  <h2>Featured Products</h2>
+  <p class="sub">Commonly ordered by schools, colleges, and hospitals in the region.</p>
+  <div class="prod-grid">
+    <div class="prod-card"><div class="prod-img">🔬</div><div class="prod-body"><h3>Compound Microscope</h3><p>Binocular, monocular and digital models for student and research use.</p><span class="prod-tag">Instruments</span></div></div>
+    <div class="prod-card"><div class="prod-img">⚗️</div><div class="prod-body"><h3>Borosilicate Glassware Set</h3><p>Complete lab glassware kits ideal for chemistry labs in schools and colleges.</p><span class="prod-tag">Glassware</span></div></div>
+    <div class="prod-card"><div class="prod-img">🧪</div><div class="prod-body"><h3>Analytical Grade Chemicals</h3><p>High-purity AR grade chemicals for precise research and testing.</p><span class="prod-tag">Chemicals</span></div></div>
+    <div class="prod-card"><div class="prod-img">⚖️</div><div class="prod-body"><h3>Digital Analytical Balance</h3><p>Precision balances with 0.001g accuracy for accurate lab weighing.</p><span class="prod-tag">Instruments</span></div></div>
+  </div>
+</section>
+</div>
+
+<div class="locations-section" id="locations">
+<div class="locations-inner">
+  <div class="section-label">Find Us</div>
+  <h2>Our Locations</h2>
+  <p class="sub">Two convenient branches serving Tiruvannamalai district and the Vellore region.</p>
+  <div class="loc-grid">
+
+    <div class="loc-card">
+      <div class="loc-header">
+        <div class="loc-num">1</div>
+        <div>
+          <div class="loc-title">Chetpet</div>
+          <div class="loc-subtitle">Main Office</div>
+        </div>
+      </div>
+      <div class="loc-body">
+        <div class="loc-row"><span class="loc-ico">📍</span><span>RD Scientific Suppliers, Chetpet, Tiruvannamalai District, Tamil Nadu</span></div>
+        <div class="loc-row"><span class="loc-ico">📞</span><a href="tel:+918939662277">+91 89396 62277</a></div>
+        <div class="loc-row"><span class="loc-ico">✉️</span><a href="mailto:rdscientificsuppliers@gmail.com">rdscientificsuppliers@gmail.com</a></div>
+        <div><span class="loc-badge">Main Office</span></div>
+      </div>
+    </div>
+
+    <div class="loc-card">
+      <div class="loc-header">
+        <div class="loc-num">2</div>
+        <div>
+          <div class="loc-title">Arcot</div>
+          <div class="loc-subtitle">Branch Office</div>
+        </div>
+      </div>
+      <div class="loc-body">
+        <div class="loc-row"><span class="loc-ico">📍</span><span>RD Scientific Suppliers, Arcot, Vellore District, Tamil Nadu – 632 503</span></div>
+        <div class="loc-row"><span class="loc-ico">📞</span><a href="tel:+918939662277">+91 89396 62277</a></div>
+        <div class="loc-row"><span class="loc-ico">✉️</span><a href="mailto:rdscientificsuppliers@gmail.com">rdscientificsuppliers@gmail.com</a></div>
+        <div><span class="loc-badge">Branch</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<section id="about">
+  <div class="section-label">Why Choose Us</div>
+  <h2>The RD Scientific Difference</h2>
+  <p class="sub">Serving Tamil Nadu's academic and research community with dedication and expertise.</p>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-dot">✓</div><div class="why-text"><h3>Genuine Products</h3><p>We source directly from certified manufacturers — no compromises on quality.</p></div></div>
+    <div class="why-item"><div class="why-dot">🚚</div><div class="why-text"><h3>Fast Local Delivery</h3><p>Quick dispatch across Chetpet, Arcot and nearby districts.</p></div></div>
+    <div class="why-item"><div class="why-dot">💬</div><div class="why-text"><h3>Expert Guidance</h3><p>Our team helps you choose the right products for your specific lab requirements.</p></div></div>
+    <div class="why-item"><div class="why-dot">📋</div><div class="why-text"><h3>Bulk &amp; Institutional Orders</h3><p>Special pricing for government schools, colleges, hospitals, and large procurement.</p></div></div>
+  </div>
+</section>
+
+<section id="contact" style="max-width:1100px; margin:0 auto; padding:0 2rem 64px;">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="section-label" style="color:var(--gold-lt);">Reach Us</div>
+      <h2>Get in Touch</h2>
+      <p class="sub">Visit either of our branches or send an enquiry — we respond quickly.</p>
+      <div class="contact-item">
+        <div class="contact-ico">📍</div>
+        <div>
+          <div class="contact-name">2 Branches</div>
+          <div style="color:rgba(255,255,255,0.55); font-size:13px; margin-top:2px;">Chetpet · Arcot</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📞</div>
+        <div>
+          <div class="contact-name">Call Us</div>
+          <a href="tel:+918939662277" class="contact-link">+91 89396 62277</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">💬</div>
+        <div>
+          <div class="contact-name">WhatsApp</div>
+          <a href="https://wa.me/918939662277" class="contact-link" target="_blank">Chat on WhatsApp →</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">✉️</div>
+        <div>
+          <div class="contact-name">Email Us</div>
+          <a href="mailto:rdscientificsuppliers@gmail.com" class="contact-link">rdscientificsuppliers@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Dr. Ramesh Kumar">
+      </div>
+      <div class="form-group">
+        <label>Institution / Organisation</label>
+        <input type="text" placeholder="e.g. Government Higher Secondary School">
+      </div>
+      <div class="form-group">
+        <label>Nearest Branch</label>
+        <select>
+          <option value="">Select a branch...</option>
+          <option>Chetpet (Main Office)</option>
+          <option>Arcot</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>What do you need?</label>
+        <textarea placeholder="Describe the products or quantities you're looking for..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will contact you shortly.')">Send Enquiry →</button>
+      <a href="https://wa.me/918939662277" class="whatsapp-btn" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.044L.788 23.357a.5.5 0 00.614.614l4.313-1.497A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.064-1.406l-.364-.215-3.766 1.307 1.307-3.766-.215-.364A9.818 9.818 0 1112 21.818z"/></svg>
+        WhatsApp Us Directly
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 <span>RD Scientific Suppliers</span> · Chetpet · Arcot, Tamil Nadu<br>
+  <a href="tel:+918939662277">+91 89396 62277</a> &nbsp;·&nbsp;
+  <a href="mailto:rdscientificsuppliers@gmail.com">rdscientificsuppliers@gmail.com</a>
+</footer>
+
+</body>
+</html>
